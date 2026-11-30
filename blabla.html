@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questioning...</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    #tb {
+        width: 200px;
+        height: 130px;
+        border: 2px solid black;
+        border-radius: 8px;
+        text-align: center;
+        padding: 5px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.2s;
+        background: linear-gradient(to right, rgb(241, 243, 93), rgb(249, 28, 219));
+    }
+
+    .button {
+        border: 1px solid black;
+        border-radius: 8px;
+    }
+
+    #button_y:hover {
+        background-color: rgb(254, 199, 232);
+    }
+
+    #button_n:hover {
+        background-color: crimson;
+    }
+</style>
+
+<body>
+    <table id="tb">
+        <tr>
+            <td>
+                <p>Do You Love Me?</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input type="button" name="ans" class="button" id="button_y" value="Yes">
+                <input type="button" name="ans" class="button" id="button_n" value="No">
+            </td>
+        </tr>
+    </table>
+    <div id="YES" style="
+            margin: 0;
+            display: none;
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            text-align: center;
+            padding-top: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(to right, rgb(247, 128, 185), rgb(103, 211, 241));
+            ">
+        <p style="font-family: 'Trebuchet MS',cursive;">YIPPIE</p>
+        <img src="neymar_flower.jpg" style="width: 500px; height: 300px;">
+    </div>
+
+    <div id="NO" style="
+            margin: 0;
+            display: none;
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            text-align: center;
+            padding-top: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(to right, rgb(185, 33, 33), rgb(222, 77, 32));
+            ">
+        <p style="font-family: 'Trebuchet MS',cursive;">WRONG ANSWER</p>
+        <img src="usagi_hell.jpg" style="width: 500px; height: 300px;">
+    </div>
+    <script>
+        const tb = document.getElementById("tb");
+        const ans1 = document.getElementById("button_y");
+        const ans2 = document.getElementById("button_n");
+        const img1 = document.getElementById("YES")
+        const img2 = document.getElementById("NO");
+        let count = 0;
+
+        //Yes button
+        ans1.addEventListener("mouseover", function () {
+            ans1.value = "Please";
+        });
+
+        ans1.addEventListener("mouseout", function () {
+            ans1.value = "Yes";
+        });
+
+        ans1.addEventListener("click", function () {
+            tb.style.display = "none";
+            YES.style.display = "block";
+        });
+        // No button
+        ans2.addEventListener("click", function () {
+            count++;
+            if (count >= 5) {
+                tb.style.display = "none";
+                NO.style.display = "block";
+            }
+            tb.style.position = "absolute";
+            tb.style.transform = "none";
+            tb.style.left = Math.random() * 300 + "px";
+            tb.style.top = Math.random() * 300 + "px";
+        });
+
+        ans2.addEventListener("mouseover", function () {
+            ans2.value = "Again";
+        });
+
+        ans2.addEventListener("mouseout", function () {
+            ans2.value = "No";
+        });
+    </script>
+</body>
+
+</html>
