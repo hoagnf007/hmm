@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Calculator</title>
+</head>
+
+<style>
+    #tb {
+        border: 1px solid black;
+        border-collapse: collapse;
+        position: fixed;
+        width: 180px;
+        height: max-content;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        background-color: black;
+    }
+
+    #but {
+        width: 40px;
+        height: 40px;
+        border: 1px solid black;
+        border-radius: 3px;
+        text-align: center;
+        font-weight: bold;
+        color: white;
+        background-color: rgb(39, 35, 35);
+        cursor: pointer;
+    }
+
+    #but:hover {
+        background-color: rgb(66, 64, 64);
+    }
+
+    #but:active {
+        background-color: rgb(82, 80, 80);
+    }
+
+    #display {
+        background-color: rgb(39, 35, 35);
+        border: 1px solid rgb(39, 35, 35);
+        border-radius: 3px;
+        text-align: left;
+    }
+</style>
+
+<body style="background-color: rgb(199, 156, 47)">
+    <form>
+        <table id="tb">
+            <tr>
+                <td colspan="4" style="
+                height: 60px;
+                border: 3px solid black;
+                padding-bottom: 2px;
+                background-color: rgb(39, 35, 35);
+            ">
+                    <input id="display" readonly style="height: 60px; color: white; ">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" id="but" name="sqrt" onclick="sqrtx()"><i
+                            class="fa-solid fa-square-root-variable"></i></button>
+                    <button type="reset" id="but" name="clear">C</button>
+                    <button type="button" id="but" name="del" onclick="delet()"><i
+                            class="fa-solid fa-delete-left"></i></button>
+                    <button type="button" id="but" name="divine" onclick="appendToDisplay('/')"><i
+                            class="fa-solid fa-divide"></i></button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" id="but" name="7" onclick="appendToDisplay('7')">7</button>
+                    <button type="button" id="but" name="8" onclick="appendToDisplay('8')">8</button>
+                    <button type="button" id="but" name="9" onclick="appendToDisplay('9')">9</button>
+                    <button type="button" id="but" name="x" onclick="appendToDisplay('*')">x</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" id="but" name="4" onclick="appendToDisplay('4')">4</button>
+                    <button type="button" id="but" name="5" onclick="appendToDisplay('5')">5</button>
+                    <button type="button" id="but" name="6" onclick="appendToDisplay('6')">6</button>
+                    <button type="button" id="but" name="-" onclick="appendToDisplay('-')">-</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" id="but" name="1" onclick="appendToDisplay('1')">1</button>
+                    <button type="button" id="but" name="2" onclick="appendToDisplay('2')">2</button>
+                    <button type="button" id="but" name="3" onclick="appendToDisplay('3')">3</button>
+                    <button type="button" id="but" name="+" onclick="appendToDisplay('+')">+</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" id="but" name="%" onclick="appendToDisplay('%')">%</button>
+                    <button type="button" id="but" name="0" onclick="appendToDisplay('0')">0</button>
+                    <button type="button" id="but" name="." onclick="appendToDisplay('.')">.</button>
+                    <button type="button" id="but" name="=" onclick="calculate()">=</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+
+<script>
+    let display = document.getElementById("display");
+
+    function appendToDisplay(input) {
+        if (input === '.') {
+            let parts = display.value.split(/[\+\-\*\/\%]/);
+            let currentNumber = parts[parts.length - 1];
+
+            if (currentNumber.includes('.')) {
+                return;
+            }
+
+            if (currentNumber === '') {
+                display.value += '0.';
+                return;
+            }
+        }
+        display.value += input;
+    }
+
+    function calculate() {
+        try {
+            let expression = display.value.replace(/%/g, '/100');
+            let result = eval(expression);
+
+            if (!isFinite(result)) {
+                display.value = "Error";
+            } else {
+                display.value = Math.round(result * 1e10) / 1e10;
+            }
+        }
+        catch (error) {
+            display.value = "Error";
+        }
+    }
+
+    function delet() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function sqrtx() {
+        if (display.value === "" || display.value === "Error") return;
+
+        try {
+            let cleanExpr = display.value.replace(/[\+\-\*\/\%]+$/, '');
+            if (cleanExpr === "") return;
+
+            cleanExpr = cleanExpr.replace(/%/g, '/100').replace(/x/g, '*');
+            let val = eval(cleanExpr);
+
+            if (val < 0 || isNaN(val)) {
+                display.value = "Error";
+                return;
+            }
+
+            display.value = Math.round(Math.sqrt(val) * 1e10) / 1e10;
+        }
+        catch (error) {
+            console.error("Lỗi sqrt:", error);
+            display.value = "Error";
+        }
+    }
+</script>
+
+</html>
